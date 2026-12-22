@@ -103,6 +103,17 @@ export class MemberController {
         }
       }
 
+      // Validate Weight (optional)
+      if (req.body.weight !== undefined && req.body.weight !== null && req.body.weight !== '') {
+        const w = parseFloat(req.body.weight);
+        if (isNaN(w) || w <= 0 || w > 500) {
+          throw new Error('Weight must be a valid number between 1 and 500 kg');
+        }
+        req.body.weight = w;
+      } else {
+        req.body.weight = null;
+      }
+
       const result = await MemberService.createMember(req.body);
       return res.status(201).json({
         success: true,
@@ -175,6 +186,17 @@ export class MemberController {
         if (age > 100) {
           throw new Error('Age cannot exceed 100 years');
         }
+      }
+
+      // Validate Weight (optional)
+      if (req.body.weight !== undefined && req.body.weight !== null && req.body.weight !== '') {
+        const w = parseFloat(req.body.weight);
+        if (isNaN(w) || w <= 0 || w > 500) {
+          throw new Error('Weight must be a valid number between 1 and 500 kg');
+        }
+        req.body.weight = w;
+      } else {
+        req.body.weight = null;
       }
 
       const result = await MemberService.updateMember(id, req.body);
