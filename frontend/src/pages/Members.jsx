@@ -8,7 +8,7 @@ import { WhatsAppModal } from '../components/WhatsAppModal';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import membersApi from '../api/members.api.js';
 import ptApi from '../api/pt.api.js';
-import { getTodayDateString } from '../utils/formatHelpers.js';
+import { getTodayDateString, calculateAge } from '../utils/formatHelpers.js';
 import {
   Search,
   UserPlus,
@@ -857,14 +857,21 @@ export const Members = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-slate-300 mb-2">Date of Birth *</label>
-                  <input
-                    type="date"
-                    value={formData.date_of_birth}
-                    max={getTodayDateString()}
-                    onChange={(e) => setFormData(prev => ({ ...prev, date_of_birth: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
-                    required
-                  />
+                  <div className="flex items-center gap-2.5">
+                    <input
+                      type="date"
+                      value={formData.date_of_birth}
+                      max={getTodayDateString()}
+                      onChange={(e) => setFormData(prev => ({ ...prev, date_of_birth: e.target.value }))}
+                      className="flex-1 min-w-0 px-4 py-2.5 rounded-xl glass-input text-sm"
+                      required
+                    />
+                    {calculateAge(formData.date_of_birth) !== null && (
+                      <span className="shrink-0 px-3 py-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-bold whitespace-nowrap">
+                        {calculateAge(formData.date_of_birth)} yrs
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-slate-300 mb-2">Emergency Contact Name *</label>

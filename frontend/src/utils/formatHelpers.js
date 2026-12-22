@@ -168,3 +168,21 @@ export const formatLocalDate = (date) => {
  * @returns {string} YYYY-MM-DD
  */
 export const getTodayDateString = () => formatLocalDate(new Date());
+
+/**
+ * Calculates age in whole years from a YYYY-MM-DD date of birth string.
+ * @param {string} dobString
+ * @returns {number|null}
+ */
+export const calculateAge = (dobString) => {
+  if (!dobString) return null;
+  const dob = new Date(dobString);
+  if (isNaN(dob.getTime())) return null;
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+    age--;
+  }
+  return age >= 0 ? age : null;
+};
