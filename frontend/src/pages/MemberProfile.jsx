@@ -8,6 +8,7 @@ import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import membersApi from '../api/members.api.js';
 import { exportReceiptPDF } from '../api/exportHelpers.js';
 import { receiptConfig } from '../config/receiptConfig.js';
+import { calculateAge } from '../utils/formatHelpers.js';
 import {
   ArrowLeft,
   User,
@@ -66,18 +67,6 @@ export const MemberProfile = () => {
     }
 
     return { label: 'Active', colorClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20', dotClass: 'bg-emerald-400' };
-  };
-
-  const calculateAge = (dobString) => {
-    if (!dobString) return null;
-    const dob = new Date(dobString);
-    const today = new Date();
-    let age = today.getFullYear() - dob.getFullYear();
-    const m = today.getMonth() - dob.getMonth();
-    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
-      age--;
-    }
-    return age;
   };
 
   useEffect(() => {
