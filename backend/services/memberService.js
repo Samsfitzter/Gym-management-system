@@ -112,7 +112,7 @@ export class MemberService {
   }
 
   static async createMember(memberData) {
-    const { name, email, phone, join_date, start_date, membership_type, amount, expiry_date, device_user_id, attendance_method, date_of_birth, profile_image_url, emergency_contact_name, emergency_contact_phone, register_number } = memberData;
+    const { name, email, phone, join_date, start_date, membership_type, amount, expiry_date, device_user_id, attendance_method, date_of_birth, profile_image_url, emergency_contact_name, emergency_contact_phone, register_number, weight } = memberData;
 
     if (!name || !phone || !join_date || !membership_type || !expiry_date) {
       throw new Error('name, phone, join_date, membership_type, and expiry_date are required');
@@ -159,9 +159,9 @@ export class MemberService {
       const initialOutstanding = Math.max(0, planFee - initialPayment);
 
       const result = await client.query(
-        `INSERT INTO members (name, email, phone, join_date, start_date, membership_type, amount, outstanding_balance, total_paid, status, expiry_date, device_user_id, attendance_method, date_of_birth, profile_image_url, emergency_contact_name, emergency_contact_phone, register_number) 
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'active', $10, $11, $12, $13, $14, $15, $16, $17) RETURNING id`,
-        [name, email || null, phone, join_date, start_date || join_date, membership_type, planFee, initialOutstanding, initialPayment, expiry_date, device_user_id || null, attendance_method || 'manual', date_of_birth || null, profile_image_url || null, emergency_contact_name || null, emergency_contact_phone || null, register_number || null]
+        `INSERT INTO members (name, email, phone, join_date, start_date, membership_type, amount, outstanding_balance, total_paid, status, expiry_date, device_user_id, attendance_method, date_of_birth, profile_image_url, emergency_contact_name, emergency_contact_phone, register_number, weight) 
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'active', $10, $11, $12, $13, $14, $15, $16, $17, $18) RETURNING id`,
+        [name, email || null, phone, join_date, start_date || join_date, membership_type, planFee, initialOutstanding, initialPayment, expiry_date, device_user_id || null, attendance_method || 'manual', date_of_birth || null, profile_image_url || null, emergency_contact_name || null, emergency_contact_phone || null, register_number || null, weight ?? null]
       );
       
       const memberId = result.rows[0].id;
@@ -189,7 +189,7 @@ export class MemberService {
   }
 
   static async updateMember(id, memberData) {
-    const { name, email, phone, join_date, start_date, membership_type, amount, expiry_date, device_user_id, attendance_method, date_of_birth, profile_image_url, emergency_contact_name, emergency_contact_phone, register_number } = memberData;
+    const { name, email, phone, join_date, start_date, membership_type, amount, expiry_date, device_user_id, attendance_method, date_of_birth, profile_image_url, emergency_contact_name, emergency_contact_phone, register_number, weight } = memberData;
 
     if (!name || !phone || !join_date || !membership_type || !expiry_date) {
       throw new Error('Missing required fields');
@@ -246,9 +246,9 @@ export class MemberService {
 
     const res = await pool.query(
       `UPDATE members 
-       SET name = $1, email = $2, phone = $3, join_date = $4, start_date = $5, membership_type = $6, amount = $7, outstanding_balance = $8, total_paid = $9, expiry_date = $10, device_user_id = $11, attendance_method = $12, date_of_birth = $13, profile_image_url = $14, emergency_contact_name = $15, emergency_contact_phone = $16, register_number = $17, updated_at = CURRENT_TIMESTAMP
-       WHERE id = $18`,
-      [name, email || null, phone, join_date, start_date || join_date, membership_type, planFee, newOutstanding, newTotalPaid, expiry_date, device_user_id || null, attendance_method || 'manual', date_of_birth || null, profile_image_url || null, emergency_contact_name || null, emergency_contact_phone || null, register_number || null, id]
+       SET name = $1, email = $2, phone = $3, join_date = $4, start_date = $5, membership_type = $6, amount = $7, outstanding_balance = $8, total_paid = $9, expiry_date = $10, device_user_id = $11, attendance_method = $12, date_of_birth = $13, profile_image_url = $14, emergency_contact_name = $15, emergency_contact_phone = $16, register_number = $17, weight = $18, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $19`,
+      [name, email || null, phone, join_date, start_date || join_date, membership_type, planFee, newOutstanding, newTotalPaid, expiry_date, device_user_id || null, attendance_method || 'manual', date_of_birth || null, profile_image_url || null, emergency_contact_name || null, emergency_contact_phone || null, register_number || null, weight ?? null, id]
     );
 
     if (res.rowCount === 0) {
