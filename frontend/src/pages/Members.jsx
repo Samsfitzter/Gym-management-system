@@ -113,7 +113,7 @@ export const Members = () => {
   // Form fields
   const [formData, setFormData] = useState({
     name: '',
-    email: '',
+    weight: '',
     phone: '',
     register_number: '',
     join_date: getTodayDateString(),
@@ -237,7 +237,7 @@ export const Members = () => {
     const today = getTodayDateString();
     setFormData({
       name: '',
-      email: '',
+      weight: '',
       phone: '',
       register_number: '',
       join_date: today,
@@ -261,7 +261,7 @@ export const Members = () => {
     setPreviewUrl(member.profile_image_url ? getProfileImageUrl(member.profile_image_url) : '');
     setFormData({
       name: member.name,
-      email: member.email || '',
+      weight: member.weight ?? '',
       phone: member.phone,
       register_number: member.register_number || '',
       join_date: member.join_date,
@@ -390,12 +390,12 @@ export const Members = () => {
         ...formData,
         register_number: formData.register_number.trim(),
         phone: cleanPhone,
+        weight: formData.weight !== '' && formData.weight !== null ? parseFloat(formData.weight) : null,
         emergency_contact_phone: cleanEmergencyPhone || null,
         emergency_contact_name: formData.emergency_contact_name || null,
         profile_image_url: imageUrl || null,
         date_of_birth: formData.date_of_birth || null
       };
-      if (!payload.email) delete payload.email;
       if (!payload.device_user_id) payload.device_user_id = null;
 
       const res = isEdit
@@ -614,7 +614,7 @@ export const Members = () => {
                                   </span>
                                 )}
                                 <span className="flex items-center gap-1.5"><Phone size={12} className="text-slate-500" />{member.phone}</span>
-                                {member.email && <span className="flex items-center gap-1.5"><Mail size={12} className="text-slate-500" />{member.email}</span>}
+                                {member.weight && <span className="flex items-center gap-1.5 text-slate-400">Weight: {member.weight} kg</span>}
                               </div>
                             </div>
                           </div>
@@ -843,13 +843,16 @@ export const Members = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-slate-300 mb-2">Email Address</label>
+                  <label className="block text-sm font-semibold text-slate-300 mb-2">Weight (kg)</label>
                   <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    type="number"
+                    step="0.1"
+                    min="1"
+                    max="500"
+                    value={formData.weight}
+                    onChange={(e) => setFormData(prev => ({ ...prev, weight: e.target.value }))}
                     className="w-full px-4 py-2.5 rounded-xl glass-input text-sm"
-                    placeholder="name@example.com"
+                    placeholder="e.g. 70.5"
                   />
                 </div>
                 <div>

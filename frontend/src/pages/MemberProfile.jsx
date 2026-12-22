@@ -16,7 +16,7 @@ import {
   Clock,
   Fingerprint,
   Phone,
-  Mail,
+  Dumbbell,
   CheckCircle,
   AlertTriangle,
   RefreshCw,
@@ -226,11 +226,11 @@ export const MemberProfile = () => {
 
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-slate-900 border border-slate-800 rounded-xl text-slate-400">
-                  <Mail size={15} />
+                  <Dumbbell size={15} />
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider block">Email Address</span>
-                  <span className="font-semibold text-slate-200">{profile.email || 'N/A'}</span>
+                  <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider block">Weight</span>
+                  <span className="font-semibold text-slate-200">{profile.weight ? `${profile.weight} kg` : 'N/A'}</span>
                 </div>
               </div>
 
